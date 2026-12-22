@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mood — human mood classifier</title>
+<style>
+:root{--bg:#fff;--fg:#000;--mute:#6e6e73;--soft:#f5f5f7;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--fg:#f5f5f7;--mute:#86868b;--soft:#1c1c1e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:40px 20px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+header{grid-column:1/-1}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.04em;margin:0;line-height:1.05}p{color:var(--mute);margin:8px 0}
+.stage{position:relative;background:var(--soft);border-radius:28px;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center}
+canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.hint{position:absolute;color:var(--mute);padding:20px;text-align:center}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+button,label.btn{font:600 15px inherit;font-family:inherit;border:0;border-radius:99px;padding:12px 22px;background:var(--fg);color:var(--bg);cursor:pointer}
+label.btn{background:var(--soft);color:var(--fg)}button:disabled{opacity:.4}input{position:absolute;opacity:0;width:1px}
+label.btn:focus-within{outline:2px solid var(--fg)}
+#mood{font-size:52px;font-weight:700;letter-spacing:-.03em;text-transform:capitalize;margin:0}
+.bar{display:grid;grid-template-columns:88px 1fr 46px;align-items:center;gap:10px;margin:11px 0;font-size:14px;text-transform:capitalize}
+.bar div{height:6px;background:var(--soft);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--fg);transition:width .25s}
+.bar span:last-child{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+<main>
+<header><h1>How are you feeling?</h1><p id="status">Loading model…</p></header>
+<section>
+<div class="stage"><canvas id="c" width="640" height="480"></canvas><div class="hint" id="hint">Start the camera or choose a photo.</div></div>
+<div class="row"><button id="cam" disabled>Start camera</button><label class="btn">Choose photo<input type="file" id="file" accept="image/*" disabled></label></div>
+<p>Images are processed on your device and are not uploaded.</p>
+</section>
+<section aria-live="polite"><p>Detected mood</p><p id="mood">None yet</p><p id="conf"></p><div id="bars"></div></section>
+</main>
+<script src="vendor/face-api.js"></script><script src="app.js"></script></html>
