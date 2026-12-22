@@ -1,5 +1,5 @@
 # Mood Classifier
-Detects a human face and estimates its expression (happy, sad, angry, surprised, fearful, disgusted, neutral) in the browser.
+Detects a human face and classifies its mood as Happy, Sad, Angry, Surprised or Neutral in the browser, using a model trained in Teachable Machine.
 
 ## Run
     python -m http.server 8000
